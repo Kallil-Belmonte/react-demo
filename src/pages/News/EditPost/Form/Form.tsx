@@ -2,18 +2,17 @@ import { type FunctionComponent, useEffect, useState } from 'react';
 
 import { useNavigate, useParams } from 'react-router-dom';
 
-import { setCurrentPost } from '@/core/redux/reducers/news';
 import { editPost, getPost } from '@/core/services';
 import type { Post } from '@/core/services/news/types';
+import { setCurrentPost, useNewsStore } from '@/core/state';
 import { Button, Input, Loader, Textarea } from '@/shared/components';
-import { useDispatch, useField, useSelector } from '@/shared/hooks';
+import { useField } from '@/shared/hooks';
 import './Form.scss';
 
 const Form: FunctionComponent = () => {
   const [loading, setLoading] = useState(false);
 
-  const { currentPost } = useSelector(state => state.news);
-  const dispatch = useDispatch();
+  const currentPost = useNewsStore(state => state.currentPost);
 
   const navigate = useNavigate();
   const { id = '' } = useParams<{ id?: string }>();
@@ -29,7 +28,7 @@ const Form: FunctionComponent = () => {
   const getCurrentPost = async () => {
     try {
       const post = await getPost(id);
-      dispatch(setCurrentPost(post));
+      setCurrentPost(post);
       setFormData();
     } catch (error) {
       console.error(error);
@@ -38,7 +37,7 @@ const Form: FunctionComponent = () => {
     }
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = async event => {
     event.preventDefault();
 
     setLoading(true);
@@ -52,7 +51,7 @@ const Form: FunctionComponent = () => {
       };
 
       await editPost(payload);
-      dispatch(setCurrentPost(payload));
+      setCurrentPost(payload);
       navigate(`/post/${id}`);
     } catch (error) {
       console.error(error);
@@ -78,7 +77,7 @@ const Form: FunctionComponent = () => {
           <Textarea label="Body" name="body" required minLength={2} field={body} />
         </div>
 
-        <Button className="me-2" type="submit">
+        <Button className="mb-15" type="submit">
           Edit
         </Button>
         <Button variant="base" onClick={setFormData}>

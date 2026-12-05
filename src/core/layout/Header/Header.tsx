@@ -2,17 +2,15 @@ import { useEffect } from 'react';
 
 import { NavLink, useNavigate } from 'react-router-dom';
 
-import { resetUser, setUser } from '@/core/redux/reducers/auth';
 import { getUser } from '@/core/services';
+import { resetUser, setUser, useAuthStore } from '@/core/state';
 import { Button, Icon } from '@/shared/components';
 import { PROJECT_TITLE } from '@/shared/files/consts';
 import { clearStorageData } from '@/shared/helpers';
-import { useDispatch, useSelector } from '@/shared/hooks';
 import './Header.scss';
 
 const Header = () => {
-  const { user } = useSelector(state => state.auth);
-  const dispatch = useDispatch();
+  const user = useAuthStore(state => state.user);
 
   const navigate = useNavigate();
 
@@ -23,7 +21,7 @@ const Header = () => {
 
     try {
       const response = await getUser('id');
-      dispatch(setUser(response));
+      setUser(response);
     } catch (error: any) {
       console.error(error.message);
     }
@@ -31,7 +29,7 @@ const Header = () => {
 
   const handleLogOut = () => {
     clearStorageData();
-    dispatch(resetUser());
+    resetUser();
     navigate('/login');
   };
 
@@ -51,7 +49,9 @@ const Header = () => {
           <li>
             <NavLink
               to="/"
-              className={({ isActive }) => `${isActive ? 'active' : ''} d-flex align-items-center`}
+              className={({ isActive }) =>
+                `${isActive ? 'active' : ''} d-flex flex-vertical-center`
+              }
             >
               <Icon name="Home" />
               Home
@@ -60,7 +60,9 @@ const Header = () => {
           <li>
             <NavLink
               to="/blog"
-              className={({ isActive }) => `${isActive ? 'active' : ''} d-flex align-items-center`}
+              className={({ isActive }) =>
+                `${isActive ? 'active' : ''} d-flex flex-vertical-center`
+              }
             >
               <Icon name="Newspaper" />
               Blog
@@ -69,7 +71,9 @@ const Header = () => {
           <li>
             <NavLink
               to="/contact"
-              className={({ isActive }) => `${isActive ? 'active' : ''} d-flex align-items-center`}
+              className={({ isActive }) =>
+                `${isActive ? 'active' : ''} d-flex flex-vertical-center`
+              }
             >
               <Icon name="Envelope" />
               Contact
@@ -78,7 +82,9 @@ const Header = () => {
           <li>
             <NavLink
               to="/account"
-              className={({ isActive }) => `${isActive ? 'active' : ''} d-flex align-items-center`}
+              className={({ isActive }) =>
+                `${isActive ? 'active' : ''} d-flex flex-vertical-center`
+              }
             >
               <Icon name="User" />
               Account
@@ -87,8 +93,8 @@ const Header = () => {
         </ul>
       </nav>
 
-      <div className="welcome-box d-flex align-items-center">
-        <p className="me-3">Hello {fullName}!</p>
+      <div className="welcome-box d-flex flex-vertical-center">
+        <p className="mx-10">Hello {fullName}!</p>
         <Button onClick={handleLogOut}>Log out</Button>
       </div>
     </header>

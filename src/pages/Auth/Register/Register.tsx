@@ -2,18 +2,16 @@ import { type FunctionComponent, useState } from 'react';
 
 import { NavLink, useNavigate } from 'react-router-dom';
 
-import { setUser } from '@/core/redux/reducers/auth';
 import { registerUser } from '@/core/services';
 import type { RegisterUserPayload } from '@/core/services/auth/types';
+import { setUser } from '@/core/state';
 import { Button, Input, Loader } from '@/shared/components';
 import { AUTH_TOKEN_KEY } from '@/shared/files/consts';
-import { useDispatch, useField } from '@/shared/hooks';
+import { useField } from '@/shared/hooks';
 import Auth from '../Auth';
 
 const Register: FunctionComponent = () => {
   const [loading, setLoading] = useState(false);
-
-  const dispatch = useDispatch();
 
   const navigate = useNavigate();
 
@@ -22,7 +20,7 @@ const Register: FunctionComponent = () => {
   const email = useField();
   const password = useField();
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = async event => {
     event.preventDefault();
 
     setLoading(true);
@@ -38,7 +36,7 @@ const Register: FunctionComponent = () => {
       const user = await registerUser(payload);
 
       sessionStorage.setItem(AUTH_TOKEN_KEY, user.token);
-      dispatch(setUser({ firstName: user.firstName, lastName: user.lastName, email: user.email }));
+      setUser({ firstName: user.firstName, lastName: user.lastName, email: user.email });
       navigate('/');
     } catch (error) {
       console.error(error);

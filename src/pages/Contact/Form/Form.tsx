@@ -52,7 +52,7 @@ const Form: FunctionComponent = () => {
     message.setValue('');
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = async event => {
     event.preventDefault();
 
     console.log('Form submitted:', {

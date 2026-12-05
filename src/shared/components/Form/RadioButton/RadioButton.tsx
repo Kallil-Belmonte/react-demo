@@ -40,7 +40,7 @@ const RadioButton: FunctionComponent<Props> = ({
         <p className="title">{title}</p>
       </div>
 
-      <div className="d-flex align-items-center items">
+      <div className="d-flex flex-vertical-center items">
         {radios.map(radio => (
           <div key={radio.label} className="d-flex item">
             <label htmlFor={radio.value}>{radio.label}</label>

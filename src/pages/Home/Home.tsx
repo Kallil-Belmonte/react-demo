@@ -1,18 +1,16 @@
 import { type FunctionComponent, useEffect, useState } from 'react';
 
-import { setPosts } from '@/core/redux/reducers/news';
 import { getPosts } from '@/core/services';
 import type { Post } from '@/core/services/news/types';
+import { setPosts, useNewsStore } from '@/core/state';
 import { Loader } from '@/shared/components';
-import { useDispatch, useSelector } from '@/shared/hooks';
 import FeaturedPosts from './FeaturedPosts/FeaturedPosts';
 
 const Home: FunctionComponent = () => {
   const [loading, setLoading] = useState(false);
   const [featuredPosts, setFeaturedPosts] = useState<Post[]>([]);
 
-  const { posts } = useSelector(state => state.news);
-  const dispatch = useDispatch();
+  const posts = useNewsStore(state => state.posts);
 
   const getFeaturedPosts = async () => {
     if (posts.length) {
@@ -25,7 +23,7 @@ const Home: FunctionComponent = () => {
         const posts = await getPosts();
         const [firstPost, secondPost, thirdPost] = posts;
         setFeaturedPosts([firstPost, secondPost, thirdPost]);
-        dispatch(setPosts(posts));
+        setPosts(posts);
       } catch (error) {
         console.error(error);
       } finally {

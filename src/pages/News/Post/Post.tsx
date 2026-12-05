@@ -2,15 +2,13 @@ import { type FunctionComponent, useEffect, useState } from 'react';
 
 import { useParams } from 'react-router-dom';
 
-import { setCurrentPost } from '@/core/redux/reducers/news';
 import { getPost } from '@/core/services';
+import { setCurrentPost, useNewsStore } from '@/core/state';
 import { Loader } from '@/shared/components';
-import { useDispatch, useSelector } from '@/shared/hooks';
 import PostBody from './PostBody/PostBody';
 
 const Post: FunctionComponent = () => {
-  const { currentPost } = useSelector(state => state.news);
-  const dispatch = useDispatch();
+  const currentPost = useNewsStore(state => state.currentPost);
 
   const { id = '' } = useParams<{ id?: string }>();
 
@@ -19,7 +17,7 @@ const Post: FunctionComponent = () => {
   const getCurrentPost = async () => {
     try {
       const post = await getPost(id);
-      dispatch(setCurrentPost(post));
+      setCurrentPost(post);
     } catch (error) {
       console.error(error);
     } finally {

@@ -5,7 +5,7 @@ const Footer = () => {
   return (
     <footer data-layout="Footer">
       <div className="container">
-        <div className="d-flex justify-content-center">
+        <div className="d-flex flex-horizontal-center">
           <ul className="social-networks d-flex">
             <li>
               <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">

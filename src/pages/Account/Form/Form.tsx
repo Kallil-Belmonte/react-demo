@@ -1,16 +1,15 @@
 import { type FunctionComponent, useEffect, useState } from 'react';
 
-import { setUser } from '@/core/redux/reducers/auth';
+import { setUser, useAuthStore } from '@/core/state';
 import { Alert, Button, Input } from '@/shared/components';
 import { clearMessage } from '@/shared/helpers';
-import { useDispatch, useField, useSelector } from '@/shared/hooks';
+import { useField } from '@/shared/hooks';
 import './Form.scss';
 
 const Form: FunctionComponent = () => {
   const [successMessages, setSuccessMessages] = useState<string[]>([]);
 
-  const { user } = useSelector(state => state.auth);
-  const dispatch = useDispatch();
+  const user = useAuthStore(state => state.user);
 
   const firstName = useField();
   const lastName = useField();
@@ -32,10 +31,10 @@ const Form: FunctionComponent = () => {
     }
   };
 
-  const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+  const handleSubmit: React.SubmitEventHandler<HTMLFormElement> = async event => {
     event.preventDefault();
 
-    dispatch(setUser({ firstName: firstName.value, lastName: lastName.value, email: email.value }));
+    setUser({ firstName: firstName.value, lastName: lastName.value, email: email.value });
     setSuccessMessages(['Account saved successfully.']);
   };
 

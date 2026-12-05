@@ -1,11 +1,11 @@
 import { type FunctionComponent, useEffect, useState } from 'react';
 
-import { setCategories, setPosts } from '@/core/redux/reducers/news';
 import { getCategories, getPosts } from '@/core/services';
 import type { Category, Post } from '@/core/services/news/types';
+import { setCategories, setPosts, useNewsStore } from '@/core/state';
 import { Loader, PageHeader, Select } from '@/shared/components';
 import { groupArrayItemsInArrays } from '@/shared/helpers';
-import { useDispatch, useField, useSelector } from '@/shared/hooks';
+import { useField } from '@/shared/hooks';
 import './Blog.scss';
 import Categories from './Categories/Categories';
 import Pagination from './Pagination/Pagination';
@@ -22,8 +22,8 @@ const Blog: FunctionComponent = () => {
   const [maxPaginationItem, setMaxPaginationItem] = useState(5);
   const [currentPage, setCurrentPage] = useState(1);
 
-  const { categories, posts } = useSelector(state => state.news);
-  const dispatch = useDispatch();
+  const categories = useNewsStore(state => state.categories);
+  const posts = useNewsStore(state => state.posts);
 
   const postsPerPage = useField({ defaultValue: '9' });
 
@@ -45,12 +45,12 @@ const Blog: FunctionComponent = () => {
     try {
       if (!categories.length) {
         const response = await getCategories();
-        dispatch(setCategories(response));
+        setCategories(response);
       }
 
       if (!posts.length) {
         const response = await getPosts();
-        dispatch(setPosts(response));
+        setPosts(response);
       }
 
       setPaginationSettings(posts);
@@ -66,7 +66,7 @@ const Blog: FunctionComponent = () => {
 
     try {
       const response = await getPosts();
-      dispatch(setPosts(response));
+      setPosts(response);
       setPaginationSettings(response);
     } catch (error) {
       console.error(error);

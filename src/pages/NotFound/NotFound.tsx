@@ -45,7 +45,7 @@ const NotFound: FunctionComponent = () => {
       </div>
 
       <h1 className="page-title text-center">Page not found</h1>
-      <div className="d-flex justify-content-center">
+      <div className="d-flex flex-horizontal-center">
         <Link to="/" className="btn btn-primary mt-15">
           Go back to the home page
         </Link>
