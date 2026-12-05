@@ -11,26 +11,26 @@
     "update": "ncu -i --format group"
   },
   "dependencies": {
-    "@reduxjs/toolkit": "2.12.0",
+    "@reduxjs/toolkit": "2.16.0",
     "jwt-decode": "4.0.0",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
-    "react-redux": "9.3.0",
-    "react-router-dom": "7.18.2"
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "react-redux": "9.3.1",
+    "react-router-dom": "7.18.7"
   },
   "devDependencies": {
-    "@types/react": "19.2.18",
-    "@types/react-dom": "19.2.4",
+    "@types/react": "19.3.3",
+    "@types/react-dom": "19.3.0",
     "@types/react-router-dom": "5.3.3",
     "@vitejs/plugin-react-swc": "4.3.3",
     "npm-check-updates": "latest",
-    "oxfmt": "0.64.0",
-    "oxlint": "1.79.0",
-    "sass-embedded": "1.102.0",
+    "oxfmt": "0.81.0",
+    "oxlint": "1.96.0",
+    "sass-embedded": "1.108.2",
     "serve": "latest",
     "typescript": "7.0.2",
-    "vite": "8.2.2",
-    "vite-plugin-checker": "0.14.5",
-    "vite-plugin-oxlint": "2.1.2"
+    "vite": "8.4.1",
+    "vite-plugin-checker": "1.1.0",
+    "vite-plugin-oxlint": "2.2.1"
   }
 }
