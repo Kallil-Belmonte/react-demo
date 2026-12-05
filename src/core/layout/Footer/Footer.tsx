@@ -5,8 +5,8 @@ const Footer = () => {
   return (
     <footer data-layout="Footer">
       <div className="container">
-        <div className="d-flex flex-horizontal-center">
-          <ul className="social-networks d-flex">
+        <div className="d-flex">
+          <ul className="social-networks d-flex mx-auto">
             <li>
               <a href="https://www.facebook.com/" target="_blank" rel="noopener noreferrer">
                 <Icon name="Facebook" />

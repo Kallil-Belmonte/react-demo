@@ -94,7 +94,7 @@ const Header = () => {
       </nav>
 
       <div className="welcome-box d-flex flex-vertical-center">
-        <p className="mx-10">Hello {fullName}!</p>
+        <p className="mr-10">Hello {fullName}!</p>
         <Button onClick={handleLogOut}>Log out</Button>
       </div>
     </header>

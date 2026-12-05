@@ -46,8 +46,8 @@ const PostBody: FunctionComponent<Props> = ({ post }) => {
           <p>{post.body}</p>
         </article>
         <hr className="my-15" />
-        <div className="d-flex justify-content-end">
-          <Button className="mx-10" onClick={() => navigate(`/edit-post/${post.id}`)}>
+        <div className="d-flex">
+          <Button className="mr-5" onClick={() => navigate(`/edit-post/${post.id}`)}>
             Edit
           </Button>
           <Button variant="base" onClick={handleToggleDeletePostModal}>
